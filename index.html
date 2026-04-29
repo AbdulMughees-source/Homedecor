@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maison & Bloom — Home Decor Inspiration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --clay: #C8714A;
+    --clay-light: #E8A07A;
+    --sand: #F2E8DC;
+    --linen: #FAF6F0;
+    --olive: #6B7A47;
+    --dark: #1C1814;
+    --mid: #4A3F35;
+    --warm-white: #FFFBF6;
+    --gold: #C9A96E;
+    --radius: 2px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--linen);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* ── TOP BAR ── */
+  .topbar {
+    background: var(--dark);
+    color: var(--sand);
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 10px;
+    font-weight: 300;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    background: var(--warm-white);
+    border-bottom: 1px solid #e0d5cc;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.04);
+  }
+
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--dark);
+    letter-spacing: 1px;
+    text-decoration: none;
+  }
+  .logo span { color: var(--clay); font-style: italic; }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    list-style: none;
+    position: relative;
+  }
+
+  .nav-links > li { position: relative; }
+
+  .nav-links > li > a {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 10px 16px;
+    text-decoration: none;
+    color: var(--mid);
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 400;
+    transition: color .2s;
+    white-space: nowrap;
+  }
+  .nav-links > li > a:hover, .nav-links > li > a.active { color: var(--clay); }
+
+  .nav-links > li > a svg {
+    width: 10px; height: 10px;
+    transition: transform .25s;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+  }
+  .nav-links > li:hover > a svg { transform: rotate(180deg); }
+
+  /* Mega dropdown */
+  .dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 640px;
+    background: var(--warm-white);
+    border: 1px solid #e0d5cc;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+    display: none;
+    padding: 32px;
+    gap: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s, transform .25s;
+    transform: translateX(-50%) translateY(8px);
+    border-radius: 4px;
+  }
+  .nav-links > li:hover .dropdown {
+    display: block;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+    animation: dropIn .2s ease forwards;
+  }
+  @keyframes dropIn {
+    from { opacity: 0; transform: translateX(-50%) translateY(8px); }
+    to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+  }
+
+  .dropdown-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+  }
+  .dropdown-col h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    color: var(--clay);
+    font-style: italic;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e8ddd4;
+  }
+  .dropdown-col a {
+    display: block;
+    padding: 5px 0;
+    text-decoration: none;
+    color: var(--mid);
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: color .15s, padding-left .15s;
+  }
+  .dropdown-col a:hover { color: var(--clay); padding-left: 4px; }
+
+  .nav-cta {
+    background: var(--clay);
+    color: white !important;
+    padding: 10px 20px !important;
+    border-radius: 2px;
+    letter-spacing: 1.5px;
+    font-size: 11px !important;
+  }
+  .nav-cta:hover { background: var(--dark); color: white !important; }
+
+  /* Hamburger */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 8px;
+  }
+  .hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--dark);
+    transition: all .3s;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 90vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+  }
+  .hero-left {
+    background: var(--dark);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-left::after {
+    content: '';
+    position: absolute;
+    right: -60px;
+    top: 0;
+    width: 120px;
+    height: 100%;
+    background: var(--dark);
+    clip-path: polygon(0 0, 50% 0, 100% 100%, 0 100%);
+    z-index: 2;
+  }
+  .hero-eyebrow {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--clay);
+    margin-bottom: 24px;
+    font-weight: 400;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 6vw, 82px);
+    line-height: 1.0;
+    color: var(--warm-white);
+    font-weight: 300;
+    margin-bottom: 28px;
+  }
+  .hero-title em {
+    color: var(--clay);
+    font-style: italic;
+    display: block;
+  }
+  .hero-desc {
+    color: #a09480;
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 380px;
+    margin-bottom: 40px;
+    font-weight: 300;
+  }
+  .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--clay);
+    color: white;
+    padding: 14px 32px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-family: 'Jost', sans-serif;
+    font-weight: 400;
+    transition: background .2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--clay-light); }
+  .btn-outline {
+    border: 1px solid #4a3f35;
+    color: #a09480;
+    padding: 14px 32px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-family: 'Jost', sans-serif;
+    transition: all .2s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--clay); color: var(--clay); }
+
+  .hero-right {
+    position: relative;
+    background: #c4a882;
+    overflow: hidden;
+  }
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 4px;
+  }
+  .hero-panel {
+    overflow: hidden;
+    position: relative;
+  }
+  .hero-panel img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s ease;
+  }
+  .hero-panel:hover img { transform: scale(1.05); }
+
+  /* Fallback gradient panels */
+  .hp1 { background: linear-gradient(135deg, #d4a574 0%, #c8836b 100%); }
+  .hp2 { background: linear-gradient(135deg, #8fa05e 0%, #6b7a47 100%); }
+  .hp3 { background: linear-gradient(135deg, #5c7a7a 0%, #3d5c5c 100%); }
+  .hp4 { background: linear-gradient(135deg, #b5956a 0%, #8a6945 100%); }
+
+  .hero-panel-label {
+    position: absolute;
+    bottom: 16px;
+    left: 16px;
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(8px);
+    color: white;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    font-family: 'Jost', sans-serif;
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap {
+    background: var(--clay);
+    padding: 14px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .marquee-track {
+    display: inline-block;
+    animation: marquee 25s linear infinite;
+  }
+  .marquee-track span {
+    color: white;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 300;
+    padding: 0 40px;
+  }
+  .marquee-track span::after { content: '✦'; padding-left: 40px; }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* ── SECTION COMMONS ── */
+  section { padding: 80px 40px; }
+  .section-header { text-align: center; margin-bottom: 56px; }
+  .section-eyebrow {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--clay);
+    margin-bottom: 12px;
+    display: block;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(34px, 4vw, 52px);
+    font-weight: 300;
+    color: var(--dark);
+    line-height: 1.15;
+  }
+  .section-title em { font-style: italic; color: var(--clay); }
+  .section-sub {
+    color: #7a6a5c;
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 520px;
+    margin: 16px auto 0;
+    font-weight: 300;
+  }
+
+  /* ── CATEGORIES GRID ── */
+  .categories { background: var(--warm-white); }
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+  .cat-card {
+    position: relative;
+    aspect-ratio: 3/4;
+    overflow: hidden;
+    cursor: pointer;
+    text-decoration: none;
+    display: block;
+    border-radius: var(--radius);
+  }
+  .cat-bg {
+    width: 100%;
+    height: 100%;
+    transition: transform .6s ease;
+  }
+  .cat-card:hover .cat-bg { transform: scale(1.06); }
+  .cat-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.1) 60%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 24px 20px;
+  }
+  .cat-label {
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--clay-light);
+    margin-bottom: 6px;
+    font-weight: 400;
+  }
+  .cat-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: white;
+    font-weight: 400;
+    line-height: 1.2;
+  }
+  .cat-count {
+    font-size: 11px;
+    color: rgba(255,255,255,0.6);
+    margin-top: 6px;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+  }
+
+  /* Color palettes for category cards */
+  .cc1 { background: linear-gradient(160deg, #8B5E3C 0%, #C8714A 50%, #E8A07A 100%); }
+  .cc2 { background: linear-gradient(160deg, #2C4A3E 0%, #6B7A47 50%, #A0B870 100%); }
+  .cc3 { background: linear-gradient(160deg, #3A3060 0%, #6B5E9E 50%, #B8A8D8 100%); }
+  .cc4 { background: linear-gradient(160deg, #5C3A1E 0%, #A07040 50%, #C8A87A 100%); }
+  .cc5 { background: linear-gradient(160deg, #1A3A4A 0%, #2E6A8A 50%, #7ABBD8 100%); }
+  .cc6 { background: linear-gradient(160deg, #4A1A1A 0%, #8A2E2E 50%, #C87A7A 100%); }
+  .cc7 { background: linear-gradient(160deg, #1A2A1A 0%, #3A5A3A 50%, #7A9A7A 100%); }
+  .cc8 { background: linear-gradient(160deg, #3A2A1A 0%, #6A4A2A 50%, #A07A4A 100%); }
+
+  .cat-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: inherit;
+    z-index: -1;
+  }
+  .cat-visual {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 64px;
+    opacity: 0.3;
+  }
+
+  /* ── BOARDS TABS ── */
+  .boards { background: var(--linen); }
+  .tab-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 48px;
+  }
+  .tab-btn {
+    padding: 9px 20px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border: 1px solid #d8cec6;
+    background: transparent;
+    color: var(--mid);
+    cursor: pointer;
+    transition: all .2s;
+    font-family: 'Jost', sans-serif;
+    font-weight: 400;
+    border-radius: 1px;
+  }
+  .tab-btn:hover, .tab-btn.active {
+    background: var(--clay);
+    border-color: var(--clay);
+    color: white;
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .pins-grid {
+    columns: 4;
+    column-gap: 16px;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+  .pin-card {
+    break-inside: avoid;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+    cursor: pointer;
+    display: block;
+    text-decoration: none;
+  }
+  .pin-visual {
+    width: 100%;
+    display: block;
+    border-radius: 4px;
+    transition: transform .4s ease;
+  }
+  .pin-card:hover .pin-visual { transform: scale(1.03); }
+  .pin-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+    padding: 24px 16px 14px;
+    opacity: 0;
+    transition: opacity .3s;
+  }
+  .pin-card:hover .pin-info { opacity: 1; }
+  .pin-day { font-size: 9px; color: var(--clay-light); letter-spacing: 2px; text-transform: uppercase; }
+  .pin-title { font-family: 'Cormorant Garamond', serif; font-size: 17px; color: white; font-weight: 400; margin-top: 3px; }
+  .pin-tags { font-size: 10px; color: rgba(255,255,255,0.6); margin-top: 4px; font-weight: 300; }
+
+  /* ── 90 DAY PLAN SECTION ── */
+  .plan-section { background: var(--dark); }
+  .plan-section .section-title { color: var(--warm-white); }
+  .plan-section .section-sub { color: #8a7a6a; }
+
+  .plan-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+  .plan-phase {
+    padding: 40px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  .phase-1 { background: #241e18; }
+  .phase-2 { background: #1e2420; }
+  .phase-3 { background: #201e24; }
+  .plan-phase::before {
+    content: attr(data-num);
+    position: absolute;
+    right: 24px;
+    top: 24px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 80px;
+    font-weight: 300;
+    opacity: 0.06;
+    color: white;
+    line-height: 1;
+  }
+  .phase-label {
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--clay);
+    margin-bottom: 12px;
+  }
+  .phase-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    color: var(--warm-white);
+    font-weight: 300;
+    margin-bottom: 20px;
+  }
+  .phase-list { list-style: none; }
+  .phase-list li {
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-size: 12px;
+    color: #6a5c50;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .phase-list li::before {
+    content: '';
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--clay);
+    flex-shrink: 0;
+  }
+  .phase-list li.done { color: #8a7a6a; }
+
+  /* ── STATS ── */
+  .stats {
+    background: var(--clay);
+    padding: 60px 40px;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-weight: 300;
+    color: white;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    margin-top: 8px;
+    font-weight: 300;
+  }
+
+  /* ── FEATURED BOARD ── */
+  .featured { background: var(--warm-white); }
+  .feature-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .feature-visual {
+    position: relative;
+    height: 540px;
+  }
+  .feature-main {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 75%;
+    height: 80%;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .feature-thumb {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 45%;
+    height: 50%;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 4px solid var(--warm-white);
+  }
+  .feature-badge {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--clay);
+    color: white;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-align: center;
+    line-height: 1.4;
+    font-weight: 400;
+    border: 3px solid var(--warm-white);
+    z-index: 10;
+  }
+
+  .feature-content { padding: 20px 0; }
+  .feature-content .section-eyebrow { text-align: left; display: block; }
+  .feature-content h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 300;
+    color: var(--dark);
+    line-height: 1.2;
+    margin-bottom: 20px;
+  }
+  .feature-content h2 em { font-style: italic; color: var(--clay); }
+  .feature-content p {
+    color: #7a6a5c;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    font-weight: 300;
+  }
+  .feature-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
+  .ftag {
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border: 1px solid #d8cec6;
+    color: var(--mid);
+    padding: 5px 12px;
+    border-radius: 1px;
+    font-weight: 400;
+  }
+
+  /* ── NEWSLETTER ── */
+  .newsletter {
+    background: var(--sand);
+    text-align: center;
+    padding: 80px 40px;
+  }
+  .newsletter h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 44px;
+    font-weight: 300;
+    color: var(--dark);
+    margin-bottom: 12px;
+  }
+  .newsletter h2 em { font-style: italic; color: var(--clay); }
+  .newsletter p { color: #7a6a5c; font-size: 14px; margin-bottom: 32px; font-weight: 300; }
+  .nl-form { display: flex; gap: 0; max-width: 480px; margin: 0 auto; }
+  .nl-form input {
+    flex: 1;
+    padding: 14px 20px;
+    border: 1px solid #d8cec6;
+    border-right: none;
+    background: white;
+    font-family: 'Jost', sans-serif;
+    font-size: 13px;
+    outline: none;
+    color: var(--dark);
+  }
+  .nl-form input::placeholder { color: #b0a090; }
+  .nl-form button {
+    padding: 14px 28px;
+    background: var(--clay);
+    color: white;
+    border: none;
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background .2s;
+  }
+  .nl-form button:hover { background: var(--dark); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    padding: 60px 40px 30px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    max-width: 1300px;
+    margin: 0 auto 50px;
+  }
+  .footer-brand .logo { margin-bottom: 16px; display: block; }
+  .footer-brand p { color: #5a4e44; font-size: 13px; line-height: 1.7; font-weight: 300; }
+  .footer-col h5 {
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--clay);
+    margin-bottom: 20px;
+    font-weight: 400;
+  }
+  .footer-col a {
+    display: block;
+    color: #5a4e44;
+    text-decoration: none;
+    font-size: 13px;
+    padding: 4px 0;
+    font-weight: 300;
+    transition: color .15s;
+  }
+  .footer-col a:hover { color: var(--clay-light); }
+  .footer-bottom {
+    border-top: 1px solid #2a2218;
+    padding-top: 24px;
+    text-align: center;
+    color: #3a3028;
+    font-size: 11px;
+    letter-spacing: 1px;
+    font-weight: 300;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  /* ── MOBILE ── */
+  @media(max-width: 1024px) {
+    .cat-grid { grid-template-columns: repeat(2, 1fr); }
+    .pins-grid { columns: 3; }
+    .plan-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media(max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .hero { grid-template-columns: 1fr; min-height: 100vh; }
+    .hero-left { padding: 60px 24px; }
+    .hero-left::after { display: none; }
+    .hero-right { height: 300px; }
+    .cat-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .pins-grid { columns: 2; }
+    section { padding: 60px 20px; }
+    .feature-two-col { grid-template-columns: 1fr; gap: 40px; }
+    .feature-visual { height: 360px; }
+    .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .nl-form { flex-direction: column; }
+    .nl-form input { border-right: 1px solid #d8cec6; border-bottom: none; }
+  }
+
+  /* Mobile nav */
+  .mobile-nav {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: var(--dark);
+    z-index: 1000;
+    flex-direction: column;
+    padding: 30px;
+    overflow-y: auto;
+  }
+  .mobile-nav.open { display: flex; }
+  .mobile-nav-close {
+    align-self: flex-end;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    margin-bottom: 30px;
+  }
+  .mobile-nav a {
+    color: var(--sand);
+    text-decoration: none;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    padding: 10px 0;
+    border-bottom: 1px solid #2a2218;
+  }
+  .mobile-nav a.sub-link {
+    font-family: 'Jost', sans-serif;
+    font-size: 13px;
+    color: #6a5c50;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 6px 0 6px 16px;
+    border: none;
+  }
+  .mobile-section-label {
+    color: var(--clay);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 20px;
+    margin-bottom: 8px;
+  }
+</style>
+</head>
+<body>
+
+<!-- Top bar -->
+<div class="topbar">✦ 90-Day Pinterest Content Plan · Home Decor · Kitchen · Lifestyle ✦</div>
+
+<!-- Nav -->
+<nav>
+  <a href="#" class="logo">Maison<span>&</span>Bloom</a>
+
+  <ul class="nav-links">
+    <li>
+      <a href="#" class="active">
+        Home
+        <svg viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </li>
+
+    <li>
+      <a href="#kitchen">
+        Kitchen Remodeling
+        <svg viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <div class="dropdown">
+        <div class="dropdown-inner">
+          <div class="dropdown-col">
+            <h4>Styles & Aesthetics</h4>
+            <a href="#">Minimalist White Kitchen</a>
+            <a href="#">Dark Green Cabinets</a>
+            <a href="#">Rustic Farmhouse</a>
+            <a href="#">Mediterranean Style</a>
+            <a href="#">Japandi Kitchen</a>
+            <a href="#">Art Deco Glam</a>
+          </div>
+          <div class="dropdown-col">
+            <h4>Key Elements</h4>
+            <a href="#">Kitchen Island Styling</a>
+            <a href="#">Open Shelving Display</a>
+            <a href="#">Backsplash Ideas</a>
+            <a href="#">Pendant Lighting</a>
+            <a href="#">Cabinet Hardware</a>
+            <a href="#">Counter Styling</a>
+          </div>
+          <div class="dropdown-col">
+            <h4>Budget & Tips</h4>
+            <a href="#">Budget Kitchen Updates</a>
+            <a href="#">Pantry Organization</a>
+            <a href="#">Checkered Floors</a>
+            <a href="#">Breakfast Nook Design</a>
+            <a href="#">Dining Room Combos</a>
+            <a href="#">Bar Cart Styling</a>
+          </div>
+        </div>
+      </div>
+    </li>
+
+    <li>
+      <a href="#decor">
+        Home Decor Ideas
+        <svg viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <div class="dropdown">
+        <div class="dropdown-inner">
+          <div class="dropdown-col">
+            <h4>By Room</h4>
+            <a href="#">Living Room Refresh</a>
+            <a href="#">Bedroom Sanctuary</a>
+            <a href="#">Bathroom Spa Goals</a>
+            <a href="#">Entryway Impressions</a>
+            <a href="#">Home Office Setup</a>
+            <a href="#">Outdoor & Balcony</a>
+          </div>
+          <div class="dropdown-col">
+            <h4>By Element</h4>
+            <a href="#">Wall Art & Gallery Walls</a>
+            <a href="#">Lighting Mood Magic</a>
+            <a href="#">Plants & Greenery</a>
+            <a href="#">Textiles & Soft Furnishings</a>
+            <a href="#">Storage & Organization</a>
+            <a href="#">DIY & Upcycling</a>
+          </div>
+          <div class="dropdown-col">
+            <h4>By Season</h4>
+            <a href="#">Spring Fresh Decor</a>
+            <a href="#">Summer Coastal Vibes</a>
+            <a href="#">Autumn Harvest Look</a>
+            <a href="#">Winter Hygge Home</a>
+            <a href="#">Seasonal Colour Palettes</a>
+            <a href="#">Holiday Tablescapes</a>
+          </div>
+        </div>
+      </div>
+    </li>
+
+    <li>
+      <a href="#styles">
+        Home Styles
+        <svg viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <div class="dropdown">
+        <div class="dropdown-inner">
+          <div class="dropdown-col">
+            <h4>Minimal & Calm</h4>
+            <a href="#">Japandi / Wabi-Sabi</a>
+            <a href="#">Scandinavian Nordic</a>
+            <a href="#">Minimalist Greige</a>
+            <a href="#">Japanese Zen</a>
+            <a href="#">Coastal Blues & Whites</a>
+          </div>
+          <div class="dropdown-col">
+            <h4>Bold & Eclectic</h4>
+            <a href="#">Maximalist Colour</a>
+            <a href="#">Bohemian Layered</a>
+            <a href="#">Dark Academia</a>
+            <a href="#">Art Deco Glamour</a>
+            <a href="#">Vintage & Antique Mix</a>
+          </div>
+          <div class="dropdown-col">
+            <h4>Natural & Organic</h4>
+            <a href="#">Earthy Terracotta</a>
+            <a href="#">Biophilic Design</a>
+            <a href="#">Mediterranean Warmth</a>
+            <a href="#">Cottagecore</a>
+            <a href="#">Sustainable Materials</a>
+          </div>
+        </div>
+      </div>
+    </li>
+
+    <li><a href="#plan" class="nav-cta">90-Day Plan</a></li>
+  </ul>
+
+  <div class="hamburger" onclick="openMobileNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav-close" onclick="closeMobileNav()">✕</button>
+  <a href="#">Home</a>
+  <a href="#kitchen">Kitchen Remodeling</a>
+  <div class="mobile-section-label">Kitchen Styles</div>
+  <a href="#" class="sub-link">Minimalist White Kitchen</a>
+  <a href="#" class="sub-link">Dark Green Cabinets</a>
+  <a href="#" class="sub-link">Farmhouse Rustic</a>
+  <a href="#decor">Home Decor Ideas</a>
+  <div class="mobile-section-label">By Room</div>
+  <a href="#" class="sub-link">Living Room Refresh</a>
+  <a href="#" class="sub-link">Bedroom Sanctuary</a>
+  <a href="#" class="sub-link">Bathroom Spa Goals</a>
+  <a href="#styles">Home Styles</a>
+  <div class="mobile-section-label">Style Guides</div>
+  <a href="#" class="sub-link">Japandi / Wabi-Sabi</a>
+  <a href="#" class="sub-link">Bohemian Layered</a>
+  <a href="#" class="sub-link">Earthy Terracotta</a>
+  <a href="#plan">90-Day Plan</a>
+</div>
+
+<!-- Hero -->
+<section class="hero" style="padding:0">
+  <div class="hero-left">
+    <div class="hero-eyebrow">✦ Pinterest Content Strategy 2025</div>
+    <h1 class="hero-title">
+      Beautiful Homes,<br>
+      <em>Beautifully Planned.</em>
+    </h1>
+    <p class="hero-desc">
+      90 days of curated home decor content across 12 Pinterest boards — from kitchen remodeling to seasonal touches. Every pin, every caption, every hashtag — done.
+    </p>
+    <div class="hero-btns">
+      <a href="#plan" class="btn-primary">Explore the Plan</a>
+      <a href="#boards" class="btn-outline">Browse Boards</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-grid">
+      <div class="hero-panel cc1">
+        <div class="hero-panel-label">Living Room Refresh</div>
+      </div>
+      <div class="hero-panel cc2">
+        <div class="hero-panel-label">Plants & Greenery</div>
+      </div>
+      <div class="hero-panel cc3">
+        <div class="hero-panel-label">Bedroom Sanctuary</div>
+      </div>
+      <div class="hero-panel cc4">
+        <div class="hero-panel-label">Kitchen Remodeling</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Marquee -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>Living Room Refresh</span>
+    <span>Kitchen Remodeling</span>
+    <span>Bedroom Sanctuary</span>
+    <span>Bathroom Spa Goals</span>
+    <span>Entryway First Impressions</span>
+    <span>Wall Art & Gallery Walls</span>
+    <span>Plants & Greenery</span>
+    <span>Lighting Mood Magic</span>
+    <span>Storage & Organization</span>
+    <span>Colour Palette Inspiration</span>
+    <span>DIY & Upcycling</span>
+    <span>Seasonal Decor Touches</span>
+    <!-- Repeat -->
+    <span>Living Room Refresh</span>
+    <span>Kitchen Remodeling</span>
+    <span>Bedroom Sanctuary</span>
+    <span>Bathroom Spa Goals</span>
+    <span>Entryway First Impressions</span>
+    <span>Wall Art & Gallery Walls</span>
+    <span>Plants & Greenery</span>
+    <span>Lighting Mood Magic</span>
+    <span>Storage & Organization</span>
+    <span>Colour Palette Inspiration</span>
+    <span>DIY & Upcycling</span>
+    <span>Seasonal Decor Touches</span>
+  </div>
+</div>
+
+<!-- Stats -->
+<div class="stats">
+  <div class="stats-grid">
+    <div>
+      <div class="stat-num">12</div>
+      <div class="stat-label">Pinterest Boards</div>
+    </div>
+    <div>
+      <div class="stat-num">360</div>
+      <div class="stat-label">Unique Pins</div>
+    </div>
+    <div>
+      <div class="stat-num">90</div>
+      <div class="stat-label">Day Content Plan</div>
+    </div>
+    <div>
+      <div class="stat-num">∞</div>
+      <div class="stat-label">Design Ideas</div>
+    </div>
+  </div>
+</div>
+
+<!-- Categories -->
+<section class="categories" id="kitchen">
+  <div class="section-header">
+    <span class="section-eyebrow">✦ Explore All Boards</span>
+    <h2 class="section-title">12 Boards. 90 Days.<br><em>Endless Inspiration.</em></h2>
+    <p class="section-sub">Every board is fully planned with 30 unique pins — titles, descriptions, hashtags and image prompts — cycling over 90 days.</p>
+  </div>
+  <div class="cat-grid">
+    <a href="#boards" class="cat-card" onclick="switchTab('living')">
+      <div class="cat-bg cc1 cat-visual">🛋️</div>
+      <div class="cat-overlay">
+        <div class="cat-label">Board 01</div>
+        <div class="cat-name">Living Room Refresh</div>
+        <div class="cat-count">30 pins · 90 days</div>
+      </div>
+    </a>
+    <a href="#boards" class="cat-card" onclick="switchTab('bedroom')">
+      <div class="cat-bg cc3 cat-visual">🛏️</div>
+      <div class="cat-overlay">
+        <div class="cat-label">Board 02</div>
+        <div class="cat-name">Bedroom Sanctuary</div>
+        <div class="cat-count">30 pins · 90 days</div>
+      </div>
+    </a>
+    <a href="#boards" class="cat-card" onclick="switchTab('kitchen')">
+      <div class="cat-bg cc4 cat-visual">🍳</div>
+      <div class="cat-overlay">
+        <div class="cat-label">Board 03</div>
+        <div class="cat-name">Kitchen & Dining Vibes</div>
+        <div class="cat-count">30 pins · 90 days</div>
+      </div>
+    </a>
+    <a href="#boards" class="cat-card" onclick="switchTab('bathroom')">
+      <div class="cat-bg cc5 cat-visual">🛁</div>
+      <div class="cat-overlay">
+        <div class="cat-label">Board 04</div>
+        <div class="cat-name">Bathroom Spa Goals</div>
+        <div class="cat-count">30 pins · 90 days</div>
+      </div>
+    </a>
+    <a href="#boards" class="cat-card" onclick="switchTab('entryway')">
+      <div class="cat-bg cc2 cat-visual">🚪</div>
+      <div class="cat-overlay">
+        <div class="cat-label">Board 05</div>
+        <div class="cat-name">Entryway First Impressions</div>
+        <div class="cat-count">30 pins · 90 days</div>
+      </div>
+    </a>
+    <a href="#boards" class="cat-card" onclick="switchTab('walls')">
+      <div class="cat-bg cc7 cat-visual">🖼️</div>
+      <div class="cat-overlay">
+        <div class="cat-label">Board 06</div>
+        <div class="cat-name">Wall Art & Gallery Walls</div>
+        <div class="cat-count">30 pins · 90 days</div>
+      </div>
+    </a>
+    <a href="#boards" class="cat-card" onclick="switchTab('lighting')">
+      <div class="cat-bg cc8 cat-visual">💡</div>
+      <div class="cat-overlay">
+        <div class="cat-label">Board 07</div>
+        <div class="cat-name">Lighting Mood Magic</div>
+        <div class="cat-count">30 pins · 90 days</div>
+      </div>
+    </a>
+    <a href="#boards" class="cat-card" onclick="switchTab('plants')">
+      <div class="cat-bg cc2 cat-visual">🌿</div>
+      <div class="cat-overlay">
+        <div class="cat-label">Board 08</div>
+        <div class="cat-name">Plants & Greenery</div>
+        <div class="cat-count">30 pins · 90 days</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- Boards with Tabs -->
+<section class="boards" id="boards">
+  <div class="section-header">
+    <span class="section-eyebrow">✦ Pin Preview</span>
+    <h2 class="section-title">Browse by <em>Board</em></h2>
+    <p class="section-sub">Each pin is planned with a title, description, hashtag set and AI image generation prompt.</p>
+  </div>
+
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab('living')">Living Room</button>
+    <button class="tab-btn" onclick="switchTab('bedroom')">Bedroom</button>
+    <button class="tab-btn" onclick="switchTab('kitchen')">Kitchen</button>
+    <button class="tab-btn" onclick="switchTab('bathroom')">Bathroom</button>
+    <button class="tab-btn" onclick="switchTab('entryway')">Entryway</button>
+    <button class="tab-btn" onclick="switchTab('walls')">Wall Art</button>
+    <button class="tab-btn" onclick="switchTab('lighting')">Lighting</button>
+    <button class="tab-btn" onclick="switchTab('plants')">Plants</button>
+  </div>
+
+  <!-- Living Room Tab -->
+  <div class="tab-panel active" id="tab-living">
+    <div class="pins-grid" id="pins-living"></div>
+  </div>
+  <div class="tab-panel" id="tab-bedroom"><div class="pins-grid" id="pins-bedroom"></div></div>
+  <div class="tab-panel" id="tab-kitchen"><div class="pins-grid" id="pins-kitchen"></div></div>
+  <div class="tab-panel" id="tab-bathroom"><div class="pins-grid" id="pins-bathroom"></div></div>
+  <div class="tab-panel" id="tab-entryway"><div class="pins-grid" id="pins-entryway"></div></div>
+  <div class="tab-panel" id="tab-walls"><div class="pins-grid" id="pins-walls"></div></div>
+  <div class="tab-panel" id="tab-lighting"><div class="pins-grid" id="pins-lighting"></div></div>
+  <div class="tab-panel" id="tab-plants"><div class="pins-grid" id="pins-plants"></div></div>
+</section>
+
+<!-- 90-Day Plan Section -->
+<section class="plan-section" id="plan">
+  <div class="section-header">
+    <span class="section-eyebrow" style="color:var(--clay)">✦ The Strategy</span>
+    <h2 class="section-title" style="color:var(--warm-white)">Your 90-Day <em>Pinterest</em> Plan</h2>
+    <p class="section-sub">30 unique pins per board. Repeat cycle 3× for 90 days of consistent, beautiful content.</p>
+  </div>
+  <div class="plan-grid">
+    <div class="plan-phase phase-1" data-num="01">
+      <div class="phase-label">Days 1 – 30 · Phase One</div>
+      <div class="phase-title">Foundation & Reach</div>
+      <ul class="phase-list">
+        <li>Launch all 12 boards simultaneously</li>
+        <li>Pin Cycle 1: All 30 unique pins per board</li>
+        <li>Focus on broad appeal styles (Scandi, Boho, Minimal)</li>
+        <li>Establish consistent brand voice & aesthetic</li>
+        <li>Optimize profiles with keyword-rich descriptions</li>
+        <li>Target trending hashtags in each category</li>
+      </ul>
+    </div>
+    <div class="plan-phase phase-2" data-num="02">
+      <div class="phase-label">Days 31 – 60 · Phase Two</div>
+      <div class="phase-title">Engagement & Growth</div>
+      <ul class="phase-list">
+        <li>Pin Cycle 2: Re-pin all 30 pins per board</li>
+        <li>Analyse top-performing pins from Phase 1</li>
+        <li>Double down on high-engagement categories</li>
+        <li>Cross-board linking for deeper engagement</li>
+        <li>Target seasonal content (Spring/Summer pushes)</li>
+        <li>Build group board presence</li>
+      </ul>
+    </div>
+    <div class="plan-phase phase-3" data-num="03">
+      <div class="phase-label">Days 61 – 90 · Phase Three</div>
+      <div class="phase-title">Authority & Convert</div>
+      <ul class="phase-list">
+        <li>Pin Cycle 3: Final round across all boards</li>
+        <li>Promote best-performing pins with ads</li>
+        <li>Add fresh seasonal content (Autumn/Winter)</li>
+        <li>Build email capture via Pinterest traffic</li>
+        <li>Analyse 90-day metrics & plan next quarter</li>
+        <li>Establish thought leadership in niche</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Board -->
+<section class="featured" id="decor">
+  <div class="feature-two-col">
+    <div class="feature-visual">
+      <div class="feature-main cc1" style="display:flex;align-items:center;justify-content:center;font-size:100px;">🛋️</div>
+      <div class="feature-thumb cc2" style="display:flex;align-items:center;justify-content:center;font-size:50px;">🌿</div>
+      <div class="feature-badge">Top<br>Board</div>
+    </div>
+    <div class="feature-content">
+      <span class="section-eyebrow">✦ Featured Board</span>
+      <h2>Living Room<br><em>Refresh</em></h2>
+      <p>Our flagship board covers every living room style from Scandinavian Minimalist to Maximalist Maximalism — 30 fully written pins covering sofa styling, gallery walls, lighting layers and seasonal updates.</p>
+      <p>Each pin includes a fully crafted description, hashtag set, and an AI image generation prompt ready to use in Midjourney or DALL-E.</p>
+      <div class="feature-tags">
+        <span class="ftag">#ScandinavianDecor</span>
+        <span class="ftag">#GalleryWall</span>
+        <span class="ftag">#VelvetSofa</span>
+        <span class="ftag">#CurvedFurniture</span>
+        <span class="ftag">#JapandiStyle</span>
+        <span class="ftag">#ReadingNook</span>
+      </div>
+      <a href="#boards" class="btn-primary">Browse Pins →</a>
+    </div>
+  </div>
+</section>
+
+<!-- Home Styles -->
+<section id="styles" style="background:var(--sand);padding:80px 40px;">
+  <div class="section-header">
+    <span class="section-eyebrow">✦ Home Styles Guide</span>
+    <h2 class="section-title">Find Your <em>Signature Style</em></h2>
+    <p class="section-sub">From serene Japandi to bold maximalist — explore the 12 distinct aesthetics covered across the 90-day plan.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;max-width:1100px;margin:0 auto;">
+    <div style="background:white;padding:28px 24px;border-radius:4px;border-left:3px solid var(--clay);">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:20px;margin-bottom:8px;">Japandi</div>
+      <div style="font-size:12px;color:#7a6a5c;line-height:1.6;font-weight:300;">Japanese simplicity meets Scandi warmth. Wabi-sabi perfection through imperfection.</div>
+    </div>
+    <div style="background:white;padding:28px 24px;border-radius:4px;border-left:3px solid var(--olive);">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:20px;margin-bottom:8px;">Bohemian</div>
+      <div style="font-size:12px;color:#7a6a5c;line-height:1.6;font-weight:300;">Layered rugs, macrame, rattan, global textiles. Maximalist without being overwhelming.</div>
+    </div>
+    <div style="background:white;padding:28px 24px;border-radius:4px;border-left:3px solid #6B5E9E;">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:20px;margin-bottom:8px;">Dark Moody</div>
+      <div style="font-size:12px;color:#7a6a5c;line-height:1.6;font-weight:300;">Jewel tones, velvet, dramatic lighting. Bold interiors that feel luxurious and cozy.</div>
+    </div>
+    <div style="background:white;padding:28px 24px;border-radius:4px;border-left:3px solid #5C7A7A;">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:20px;margin-bottom:8px;">Coastal</div>
+      <div style="font-size:12px;color:#7a6a5c;line-height:1.6;font-weight:300;">Navy, aqua and white with natural textures. Airy, light-filled beachside living.</div>
+    </div>
+    <div style="background:white;padding:28px 24px;border-radius:4px;border-left:3px solid var(--gold);">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:20px;margin-bottom:8px;">Maximalist</div>
+      <div style="font-size:12px;color:#7a6a5c;line-height:1.6;font-weight:300;">More is more. Colour, pattern, art and personality on every surface.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter -->
+<section class="newsletter">
+  <span class="section-eyebrow">✦ Stay Inspired</span>
+  <h2>Get the <em>Full Plan</em></h2>
+  <p>Download all 360 pins with descriptions, hashtags and image prompts — delivered straight to your inbox.</p>
+  <div class="nl-form">
+    <input type="email" placeholder="your@email.com">
+    <button>Get Plan</button>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="logo">Maison<span>&</span>Bloom</a>
+      <p>A curated 90-day Pinterest content strategy for home decor brands. 12 boards, 360 pins, every hashtag — fully planned and ready to post.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Boards</h5>
+      <a href="#">Living Room Refresh</a>
+      <a href="#">Bedroom Sanctuary</a>
+      <a href="#">Kitchen & Dining</a>
+      <a href="#">Bathroom Spa Goals</a>
+      <a href="#">Entryway Impressions</a>
+      <a href="#">Wall Art & Galleries</a>
+    </div>
+    <div class="footer-col">
+      <h5>More Boards</h5>
+      <a href="#">Lighting Mood Magic</a>
+      <a href="#">Plants & Greenery</a>
+      <a href="#">Storage & Org</a>
+      <a href="#">Colour Palettes</a>
+      <a href="#">DIY & Upcycling</a>
+      <a href="#">Seasonal Decor</a>
+    </div>
+    <div class="footer-col">
+      <h5>Strategy</h5>
+      <a href="#">90-Day Plan</a>
+      <a href="#">Phase 1: Foundation</a>
+      <a href="#">Phase 2: Growth</a>
+      <a href="#">Phase 3: Authority</a>
+      <a href="#">Download Full Plan</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2025 Maison & Bloom · Home Decor Pinterest Strategy · 90-Day Content Plan
+  </div>
+</footer>
+
+<script>
+// Pin data from the 90-day plan
+const pinData = {
+  living: [
+    { day: 'Day 1', title: 'Scandinavian Minimalist Living Room', tags: '#ScandinavianDecor #MinimalistLiving #NordicHome', color: 'linear-gradient(160deg,#d4c4b0,#b8a48a)' },
+    { day: 'Day 2', title: 'Bohemian Layered Rug Setup', tags: '#BohoLiving #LayeredRugs #MoroccanDecor', color: 'linear-gradient(160deg,#c8956a,#a07040)' },
+    { day: 'Day 3', title: 'Statement Sofa Styling', tags: '#VelvetSofa #GreenInterior #StatementFurniture', color: 'linear-gradient(160deg,#4a7a4a,#2a5a2a)' },
+    { day: 'Day 4', title: 'Gallery Wall Above Sofa', tags: '#GalleryWall #WallDecor #ArtDisplay', color: 'linear-gradient(160deg,#6a6060,#4a4040)' },
+    { day: 'Day 5', title: 'Coffee Table Styling 101', tags: '#CoffeeTableDecor #TableStyling #MarbleTable', color: 'linear-gradient(160deg,#d4d0c8,#b8b4a8)' },
+    { day: 'Day 6', title: 'Warm Earthy Living Room Palette', tags: '#EarthyTones #TerracottaDecor #WarmInteriors', color: 'linear-gradient(160deg,#c8714a,#a05030)' },
+    { day: 'Day 7', title: 'Accent Wall with Limewash Paint', tags: '#LimewashWall #TexturedWalls #AccentWall', color: 'linear-gradient(160deg,#d4c8b0,#b8a890)' },
+    { day: 'Day 8', title: 'Sectional Sofa Arrangement', tags: '#SectionalSofa #OpenPlanLiving #SofaArrangement', color: 'linear-gradient(160deg,#a8b8c8,#889aaa)' },
+    { day: 'Day 9', title: 'Indoor Plant Corner Display', tags: '#PlantCorner #IndoorPlants #GreenLiving', color: 'linear-gradient(160deg,#6a8a4a,#4a6a2a)' },
+    { day: 'Day 10', title: 'Mid-Century Modern Living Room', tags: '#MidCenturyModern #RetroDecor #WalnutFurniture', color: 'linear-gradient(160deg,#9a7040,#7a5020)' },
+    { day: 'Day 11', title: 'Floating Shelves with Decor', tags: '#FloatingShelves #ShelfDecor #WallShelves', color: 'linear-gradient(160deg,#d0ccc4,#b0aca4)' },
+    { day: 'Day 12', title: 'Dark Moody Living Room', tags: '#MoodyInterior #DarkDecor #JewelTones', color: 'linear-gradient(160deg,#2a3060,#1a2040)' },
+  ],
+  bedroom: [
+    { day: 'Day 1', title: 'Dreamy Cloud Bedroom Aesthetic', tags: '#CloudBedroom #DreamyBedroom #WhiteBedroom', color: 'linear-gradient(160deg,#f0eee8,#d8d6d0)' },
+    { day: 'Day 2', title: 'Linen Bedding Styling', tags: '#LinenBedding #BedroomStyling #PlatformBed', color: 'linear-gradient(160deg,#d4c4a0,#b8a880)' },
+    { day: 'Day 3', title: 'Headboard Statement Wall', tags: '#HeadboardDecor #StatementHeadboard', color: 'linear-gradient(160deg,#7a9a6a,#5a7a4a)' },
+    { day: 'Day 4', title: 'Dark & Dramatic Bedroom', tags: '#MoodyBedroom #DarkBedroom #VelvetBedding', color: 'linear-gradient(160deg,#4a2a2a,#2a1010)' },
+    { day: 'Day 5', title: 'Floating Bedside Tables', tags: '#FloatingBedside #MinimalistBedroom', color: 'linear-gradient(160deg,#c8c0b0,#a8a090)' },
+    { day: 'Day 6', title: 'Bedroom Canopy Inspo', tags: '#BedCanopy #FourPosterBed #RomanticBedroom', color: 'linear-gradient(160deg,#e8e0d8,#c8c0b8)' },
+    { day: 'Day 7', title: 'Gallery Wall in Bedroom', tags: '#BedroomGallery #GalleryWall #AboveTheBed', color: 'linear-gradient(160deg,#9a8870,#7a6850)' },
+    { day: 'Day 8', title: 'Japandi Bedroom Design', tags: '#JapandiBedroom #ZenBedroom #MinimalistBedroom', color: 'linear-gradient(160deg,#d0cbc2,#b0a8a0)' },
+    { day: 'Day 9', title: 'Boho Bedroom Styling', tags: '#BohoBedroom #MacrameDecor #RattanLight', color: 'linear-gradient(160deg,#c8a060,#a08040)' },
+    { day: 'Day 10', title: 'Maximizing Small Bedroom Space', tags: '#SmallBedroom #BedroomStorage #SpaceSaving', color: 'linear-gradient(160deg,#c0ccd8,#a0acb8)' },
+    { day: 'Day 11', title: 'Luxury Hotel-Style Bedroom', tags: '#HotelBedroom #LuxuryBedroom #HotelStyle', color: 'linear-gradient(160deg,#e8e4dc,#c8c4bc)' },
+    { day: 'Day 12', title: 'Bedroom Nook Reading Corner', tags: '#BedroomNook #ReadingCorner #CozyBedroom', color: 'linear-gradient(160deg,#a87858,#886038)' },
+  ],
+  kitchen: [
+    { day: 'Day 1', title: 'Open Shelving Kitchen Display', tags: '#OpenKitchen #KitchenShelves #CeramicDishes', color: 'linear-gradient(160deg,#e0d8c8,#c0b8a8)' },
+    { day: 'Day 2', title: 'Colorful Kitchen Backsplash', tags: '#KitchenBacksplash #ZelligeTiles #BlueTiles', color: 'linear-gradient(160deg,#3060a0,#104080)' },
+    { day: 'Day 3', title: 'Minimalist White Kitchen', tags: '#WhiteKitchen #MinimalistKitchen #ModernKitchen', color: 'linear-gradient(160deg,#f0eeea,#d8d6d2)' },
+    { day: 'Day 4', title: 'Dark Green Kitchen Cabinet Trend', tags: '#GreenKitchen #ForestGreen #KitchenCabinets', color: 'linear-gradient(160deg,#2a4a2a,#1a3018)' },
+    { day: 'Day 5', title: 'Kitchen Island Styling', tags: '#KitchenIsland #MarbleIsland #IslandDecor', color: 'linear-gradient(160deg,#d8d4cc,#b8b4ac)' },
+    { day: 'Day 6', title: 'Dining Table Setting Inspo', tags: '#TableSetting #DiningTable #Tablescape', color: 'linear-gradient(160deg,#c0a870,#a08850)' },
+    { day: 'Day 7', title: 'Pendant Lights Over Dining Table', tags: '#PendantLights #DiningLighting #AmberGlass', color: 'linear-gradient(160deg,#c88040,#a06020)' },
+    { day: 'Day 8', title: 'Rustic Farmhouse Kitchen', tags: '#FarmhouseKitchen #RusticDecor #ShiplapWalls', color: 'linear-gradient(160deg,#c8b890,#a89870)' },
+    { day: 'Day 9', title: 'Breakfast Nook Design', tags: '#BreakfastNook #Banquette #DiningNook', color: 'linear-gradient(160deg,#d8a040,#b88020)' },
+    { day: 'Day 10', title: 'Kitchen Counter Styling', tags: '#CounterStyling #KitchenVignette', color: 'linear-gradient(160deg,#e0dcd4,#c0bcb4)' },
+    { day: 'Day 11', title: 'Mediterranean Kitchen Design', tags: '#MediterraneanKitchen #TerracottaTiles', color: 'linear-gradient(160deg,#c87040,#a85020)' },
+    { day: 'Day 12', title: 'Sage Green Kitchen Cabinets', tags: '#SageGreenKitchen #GreenCabinets', color: 'linear-gradient(160deg,#7a9870,#5a7850)' },
+  ],
+  bathroom: [
+    { day: 'Day 1', title: 'Japandi Spa Bathroom', tags: '#JapandiBathroom #SpaVibes #SoakingTub', color: 'linear-gradient(160deg,#d0cdc8,#b0ada8)' },
+    { day: 'Day 2', title: 'Terrazzo Tile Bathroom', tags: '#TerrazzoTiles #BathroomTiles #PinkBathroom', color: 'linear-gradient(160deg,#d8a8a0,#b88880)' },
+    { day: 'Day 3', title: 'Freestanding Bathtub Styling', tags: '#FreestandardBathtub #ClawfootBath #LuxuryBathroom', color: 'linear-gradient(160deg,#e0dcd4,#c0bcb4)' },
+    { day: 'Day 4', title: 'Dark Green Bathroom Tiles', tags: '#GreenBathroom #GreenTiles #BathroomGold', color: 'linear-gradient(160deg,#2a5a3a,#1a4028)' },
+    { day: 'Day 5', title: 'Bathroom Open Shelving', tags: '#BathroomShelving #BathroomOrganization', color: 'linear-gradient(160deg,#c8b890,#a89870)' },
+    { day: 'Day 6', title: 'Subway Tile Shower Design', tags: '#SubwayTiles #ShowerDesign #ClassicBathroom', color: 'linear-gradient(160deg,#dcdcd8,#bcbcb8)' },
+    { day: 'Day 7', title: 'Bathroom Vanity Styling', tags: '#VanityStyling #BathroomVanity #MarbleTop', color: 'linear-gradient(160deg,#c8c0b0,#a8a090)' },
+    { day: 'Day 8', title: 'Outdoor Shower Design', tags: '#OutdoorShower #TropicalBath #LuxuryOutdoor', color: 'linear-gradient(160deg,#5a7a5a,#3a5a3a)' },
+    { day: 'Day 9', title: 'Arched Mirror in Bathroom', tags: '#BathroomMirror #ArchedMirror #RattanMirror', color: 'linear-gradient(160deg,#d0a880,#b08860)' },
+    { day: 'Day 10', title: 'Fluted Glass Texture Bathroom', tags: '#FlutedGlass #RibbedTile #ModernBathroom', color: 'linear-gradient(160deg,#a8b8c8,#889aaa)' },
+  ],
+  entryway: [
+    { day: 'Day 1', title: 'Minimalist Entryway Setup', tags: '#MinimalistEntry #HallwayDecor #EntrywayStyling', color: 'linear-gradient(160deg,#d8d4cc,#b8b4ac)' },
+    { day: 'Day 2', title: 'Wallpaper Statement Entryway', tags: '#EntryWallpaper #BoldEntry #GreenWallpaper', color: 'linear-gradient(160deg,#3a6040,#1a4020)' },
+    { day: 'Day 3', title: 'Mudroom Organization Ideas', tags: '#Mudroom #MudroomOrganization #EntryStorage', color: 'linear-gradient(160deg,#b8a878,#988858)' },
+    { day: 'Day 4', title: 'Entryway Console Table Styling', tags: '#ConsoleTable #HallwayTable #EntrywayDecor', color: 'linear-gradient(160deg,#a89070,#887050)' },
+    { day: 'Day 5', title: 'Gallery Hallway Wall', tags: '#HallwayGallery #GalleryWall #FramedArt', color: 'linear-gradient(160deg,#6a6060,#4a4040)' },
+    { day: 'Day 6', title: 'Arch Doorway Entryway', tags: '#ArchDoorway #MoroccanEntry #TerracottaFloor', color: 'linear-gradient(160deg,#c87040,#a05020)' },
+    { day: 'Day 7', title: 'Narrow Hallway Tricks', tags: '#NarrowHallway #HallwayTips #SpaceHacks', color: 'linear-gradient(160deg,#d4d0c8,#b4b0a8)' },
+    { day: 'Day 8', title: 'Plant-Filled Entryway', tags: '#EntryPlants #GreenEntryway #FiddleLeafFig', color: 'linear-gradient(160deg,#5a8a4a,#3a6a2a)' },
+    { day: 'Day 9', title: 'Dark Dramatic Entryway', tags: '#DarkEntryway #GildedMirror #ChandelierEntry', color: 'linear-gradient(160deg,#2a2820,#1a1810)' },
+    { day: 'Day 10', title: 'Luxury Foyer Design', tags: '#LuxuryFoyer #GrandEntry #MarbleFloor', color: 'linear-gradient(160deg,#d0c8b0,#b0a890)' },
+  ],
+  walls: [
+    { day: 'Day 1', title: 'How to Build a Gallery Wall', tags: '#GalleryWall #WallArt #GalleryWallTips', color: 'linear-gradient(160deg,#7a6a58,#5a4a38)' },
+    { day: 'Day 2', title: 'Botanical Print Gallery', tags: '#BotanicalPrints #GreenGallery #NatureArt', color: 'linear-gradient(160deg,#5a8050,#3a6030)' },
+    { day: 'Day 3', title: 'Abstract Art Feature Wall', tags: '#AbstractArt #FeatureWall #WallArtDecor', color: 'linear-gradient(160deg,#c86848,#a04828)' },
+    { day: 'Day 4', title: 'Vintage Poster Gallery Wall', tags: '#VintagePoster #VintageArt #PosterWall', color: 'linear-gradient(160deg,#c8b880,#a89860)' },
+    { day: 'Day 5', title: 'Macrame Wall Art Hanging', tags: '#MacrameWall #WallHanging #FiberArt', color: 'linear-gradient(160deg,#d4c8a0,#b4a880)' },
+    { day: 'Day 6', title: 'Children\'s Artwork Display', tags: '#KidsArtDisplay #ArtworkDisplay #CreativeKids', color: 'linear-gradient(160deg,#e8a060,#c88040)' },
+    { day: 'Day 7', title: 'Oversized Art Statement', tags: '#OversizedArt #LargeArtwork #StatementArt', color: 'linear-gradient(160deg,#2a3060,#1a2040)' },
+    { day: 'Day 8', title: 'Mix-and-Match Frame Gallery', tags: '#MixedFrames #EclecticGallery #FrameMix', color: 'linear-gradient(160deg,#8a7860,#6a5840)' },
+    { day: 'Day 9', title: 'Photography Gallery Wall', tags: '#PhotoGallery #BlackAndWhitePhoto #ArtWall', color: 'linear-gradient(160deg,#5a5858,#3a3838)' },
+    { day: 'Day 10', title: 'Watercolour Art Gallery', tags: '#WatercolourArt #SoftArt #PastelArt', color: 'linear-gradient(160deg,#b0a8c8,#908898)' },
+  ],
+  lighting: [
+    { day: 'Day 1', title: 'Warm Ambient Lighting Bedroom', tags: '#AmbientLighting #WarmLight #CozyLighting', color: 'linear-gradient(160deg,#d08040,#b06020)' },
+    { day: 'Day 2', title: 'Statement Pendant Over Dining Table', tags: '#PendantLight #DiningLighting #StatementLight', color: 'linear-gradient(160deg,#3a3030,#1a1818)' },
+    { day: 'Day 3', title: 'Fairy Lights Bedroom Canopy', tags: '#FairyLights #DreamyBedroom #TwinkleLights', color: 'linear-gradient(160deg,#c8b840,#a09820)' },
+    { day: 'Day 4', title: 'Arc Floor Lamp in Living Room', tags: '#FloorLamp #ArcLamp #BrassLamp', color: 'linear-gradient(160deg,#c8a860,#a88840)' },
+    { day: 'Day 5', title: 'Edison Bulb Industrial Chandelier', tags: '#EdisonBulb #IndustrialLight #ChandelierDecor', color: 'linear-gradient(160deg,#5a4a3a,#3a2a1a)' },
+    { day: 'Day 6', title: 'Rattan Pendant Light Styled', tags: '#RattanLight #BohoLighting #NaturalDecor', color: 'linear-gradient(160deg,#c8a070,#a88050)' },
+    { day: 'Day 7', title: 'Candlelight Tablescape', tags: '#CandleLight #TaperCandles #CandleStyling', color: 'linear-gradient(160deg,#d09058,#b07038)' },
+    { day: 'Day 8', title: 'Under Cabinet Kitchen Lighting', tags: '#KitchenLighting #LEDStrip #TaskLighting', color: 'linear-gradient(160deg,#e0dcd4,#c0bcb4)' },
+    { day: 'Day 9', title: 'Backlit Bathroom Mirror', tags: '#BacklitMirror #BathroomLighting #LEDMirror', color: 'linear-gradient(160deg,#a8b8c8,#889aaa)' },
+    { day: 'Day 10', title: 'Paper Lantern Collection', tags: '#PaperLantern #LanternLight #SoftLighting', color: 'linear-gradient(160deg,#e8d8b8,#c8b898)' },
+  ],
+  plants: [
+    { day: 'Day 1', title: 'Urban Jungle Living Room', tags: '#UrbanJungle #IndoorJungle #TropicalHome', color: 'linear-gradient(160deg,#2a5a2a,#1a4018)' },
+    { day: 'Day 2', title: 'Monstera Deliciosa Styling', tags: '#Monstera #IndoorPlant #PlantStyling', color: 'linear-gradient(160deg,#3a6a2a,#2a5018)' },
+    { day: 'Day 3', title: 'Hanging Plants from Ceiling', tags: '#HangingPlants #MacrameHanger #TrailingPlants', color: 'linear-gradient(160deg,#5a8050,#3a6030)' },
+    { day: 'Day 4', title: 'Fiddle Leaf Fig Styling', tags: '#FiddleLeafFig #TreeIndoors #PlantStatementPiece', color: 'linear-gradient(160deg,#4a7a3a,#2a5a18)' },
+    { day: 'Day 5', title: 'Succulent & Cactus Collection', tags: '#Succulents #CactusCollection #DesertPlants', color: 'linear-gradient(160deg,#c8a870,#a88850)' },
+    { day: 'Day 6', title: 'Plant Shelf Display', tags: '#PlantShelf #PlantDisplay #PlantWall', color: 'linear-gradient(160deg,#6a8a5a,#4a6a3a)' },
+    { day: 'Day 7', title: 'Bathroom Plants That Thrive', tags: '#BathroomPlants #FernDecor #OrchidDecor', color: 'linear-gradient(160deg,#5a8870,#3a6850)' },
+    { day: 'Day 8', title: 'Terracotta Pot Styling', tags: '#TerracottaPots #PlantPots #EarthyDecor', color: 'linear-gradient(160deg,#c87048,#a05028)' },
+    { day: 'Day 9', title: 'Kitchen Herb Garden', tags: '#KitchenHerbs #FreshHerbs #IndoorGarden', color: 'linear-gradient(160deg,#6a9050,#4a7030)' },
+    { day: 'Day 10', title: 'Trailing Plants on Shelves', tags: '#TrailingPlants #PothosDecor #ShelfPlants', color: 'linear-gradient(160deg,#5a7a4a,#3a5a28)' },
+  ]
+};
+
+// Heights for masonry effect
+const heights = ['200px','280px','220px','260px','240px','300px','210px','270px','230px','250px','290px','220px'];
+
+function buildPins(board) {
+  const container = document.getElementById('pins-' + board);
+  if (!container || container.children.length > 0) return;
+  const pins = pinData[board] || [];
+  pins.forEach((pin, i) => {
+    const h = heights[i % heights.length];
+    const el = document.createElement('div');
+    el.className = 'pin-card';
+    el.innerHTML = `
+      <div class="pin-visual" style="height:${h};background:${pin.color};display:flex;align-items:center;justify-content:center;border-radius:4px;"></div>
+      <div class="pin-info">
+        <div class="pin-day">${pin.day}</div>
+        <div class="pin-title">${pin.title}</div>
+        <div class="pin-tags">${pin.tags}</div>
+      </div>
+    `;
+    container.appendChild(el);
+  });
+}
+
+function switchTab(board) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  const btns = document.querySelectorAll('.tab-btn');
+  btns.forEach(b => { if (b.textContent.trim().toLowerCase().includes(board.replace('living','living').replace('kitchen','kitchen'))) b.classList.add('active'); });
+  const panel = document.getElementById('tab-' + board);
+  if (panel) panel.classList.add('active');
+  buildPins(board);
+  // Update tab button active state properly
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    const map = { living: 'living room', bedroom: 'bedroom', kitchen: 'kitchen', bathroom: 'bathroom', entryway: 'entryway', walls: 'wall art', lighting: 'lighting', plants: 'plants' };
+    if (btn.textContent.trim().toLowerCase() === map[board]) btn.classList.add('active');
+  });
+  setTimeout(() => {
+    document.getElementById('boards')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 50);
+}
+
+// Init first tab
+buildPins('living');
+
+// Mobile nav
+function openMobileNav() { document.getElementById('mobileNav').classList.add('open'); }
+function closeMobileNav() { document.getElementById('mobileNav').classList.remove('open'); }
+
+// Tab clicks
+document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    const boards = ['living','bedroom','kitchen','bathroom','entryway','walls','lighting','plants'];
+    const board = boards[i];
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    const panel = document.getElementById('tab-' + board);
+    if (panel) panel.classList.add('active');
+    buildPins(board);
+  });
+});
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const id = a.getAttribute('href').slice(1);
+    if (id) {
+      const el = document.getElementById(id);
+      if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    }
+    closeMobileNav();
+  });
+});
+</script>
+</body>
+</html>
